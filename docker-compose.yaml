@@ -1,0 +1,21 @@
+services:
+  web:
+    image: python:3.12-alpine
+    working_dir: /app
+    ports:
+      - 8080:8080
+    environment:
+      - REDIS_HOST=redis
+      - DB_PATH=/data/watchlist.db
+    command: python app.py
+    depends_on:
+      - redis  
+    volumes:
+      - .:/app
+      - sqlite-data:/data
+
+  redis:
+    image: redis:alpine
+
+volumes:
+  sqlite-data:    
